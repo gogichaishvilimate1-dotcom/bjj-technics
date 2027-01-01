@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BJJ TECHNICS — Premium Brazilian Jiu-Jitsu Instructional Platform</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              orange: '#F97316',
+              orangeHover: '#EA580C',
+              purple: '#7C3AED',
+              purpleLight: '#A78BFA',
+              dark: '#09090B',
+              cardDark: '#121215',
+              lightBg: '#F8F9FA',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Apply saved theme immediately to avoid FOUC -->
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('bjj_theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* Smooth theme transitions */
+    body, header, footer, main, section, .theme-transition {
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Mobile slide-down menu animation */
+    #mobile-menu {
+      transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    #mobile-menu.open {
+      max-height: 420px;
+      opacity: 1;
+    }
+
+    /* Toast animation */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+
+    /* Subtle video card image zoom */
+    .video-card:hover .card-thumb {
+      transform: scale(1.04);
+    }
+    .card-thumb {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Hide scrollbar on filter pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-white dark:bg-[#09090B] text-[#0A0A0A] dark:text-zinc-100 antialiased min-h-screen flex flex-col selection:bg-orange-500/20 selection:text-orange-600 dark:selection:text-orange-400">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header id="site-header" class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-[#09090B]/85 border-b border-zinc-200 dark:border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" data-nav="home" class="flex items-center gap-2.5 group focus:outline-none">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M20 3L5 9.5V19.5C5 28.8 11.4 35.4 20 37.5C28.6 35.4 35 28.8 35 19.5V9.5L20 3Z" class="fill-[#0A0A0A] dark:fill-zinc-900 stroke-zinc-800 dark:stroke-purple-500/60" stroke-width="1.5"/>
+          <path d="M10 18.5H30" stroke="#F97316" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M15 23.5L20 18.5L25 23.5" stroke="#F97316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="24" y="16.9" width="3.2" height="3.2" rx="0.6" class="fill-white dark:fill-purple-400"/>
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-display font-extrabold text-lg tracking-tight text-[#0A0A0A] dark:text-white">
+            BJJ <span class="text-[#F97316]">TECHNICS</span>
+          </span>
+          <span class="text-[9px] font-semibold tracking-[0.22em] text-zinc-500 dark:text-zinc-400 uppercase mt-0.5">Instructional Lab</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary">
+        <button data-nav="home" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition-colors text-[#0A0A0A] dark:text-white bg-zinc-100 dark:bg-zinc-800/80">Home</button>
+        <button data-nav="library" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition-colors text-zinc-600 dark:text-zinc-400 hover:text-[#0A0A0A] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60">Library</button>
+        <button data-nav="admin" class="nav-link px-4 py-2 rounded-lg text-sm font-medium transition-colors text-zinc-600 dark:text-zinc-400 hover:text-[#0A0A0A] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60">Admin</button>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="hidden md:flex items-center gap-2">
+        <button id="desktop-search-btn" type="button" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[#F8F9FA] dark:bg-[#121215] text-zinc-500 dark:text-zinc-400 hover:border-orange-500/60 dark:hover:border-purple-500/60 hover:text-[#0A0A0A] dark:hover:text-white transition-all text-sm" aria-label="Open search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+          <span>Search...</span>
+          <kbd class="ml-2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-400">/</kbd>
+        </button>
+
+        <button id="theme-toggle-desktop" type="button" class="p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] text-zinc-700 dark:text-zinc-300 hover:border-orange-500 dark:hover:border-purple-500 transition-colors" aria-label="Toggle dark mode">
+          <svg class="w-4 h-4 hidden dark:block text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="w-4 h-4 block dark:hidden text-zinc-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+      </div>
+
+      <!-- Mobile Actions -->
+      <div class="flex md:hidden items-center gap-2">
+        <button id="mobile-search-btn" type="button" class="p-2 rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800" aria-label="Open search">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button id="theme-toggle-mobile" type="button" class="p-2 rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800" aria-label="Toggle dark mode">
+          <svg class="w-5 h-5 hidden dark:block text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="w-5 h-5 block dark:hidden text-zinc-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+        </button>
+        <button id="hamburger-btn" type="button" class="p-2 rounded-lg text-[#0A0A0A] dark:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 focus:outline-none" aria-label="Toggle menu" aria-expanded="false">
+          <svg id="hamburger-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="hamburger-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-down Menu -->
+    <div id="mobile-menu" class="md:hidden bg-white dark:bg-[#121215] border-b border-zinc-200 dark:border-zinc-800 shadow-lg">
+      <div class="px-4 py-4 space-y-1.5">
+        <button data-nav="home" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-base font-medium flex items-center justify-between bg-zinc-100 dark:bg-zinc-800/80 text-[#0A0A0A] dark:text-white">
+          <span>Home</span>
+          <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button data-nav="library" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-base font-medium flex items-center justify-between text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60">
+          <span>Video Library</span>
+          <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button data-nav="admin" class="mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-base font-medium flex items-center justify-between text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60">
+          <span>Admin Panel</span>
+          <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Backdrop Overlay -->
+  <div id="mobile-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-30 hidden md:hidden transition-opacity"></div>
+
+  <!-- Quick Search Modal Overlay -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 px-4">
+    <div id="search-modal-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-2xl bg-white dark:bg-[#121215] rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800">
+        <svg class="w-5 h-5 text-[#F97316] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+        <input id="quick-search-input" type="text" placeholder="Search techniques or instructors..." class="w-full bg-transparent text-base text-[#0A0A0A] dark:text-white placeholder:text-zinc-400 focus:outline-none" autocomplete="off" />
+        <button id="close-search-modal" type="button" class="text-xs font-medium px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-500 hover:text-[#0A0A0A] dark:hover:text-white">ESC</button>
+      </div>
+      <div id="quick-search-results" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 w-full">
+
+    <!-- GLOBAL LOADING STATE -->
+    <div id="global-loader" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 flex flex-col items-center justify-center">
+      <div class="w-10 h-10 rounded-full border-4 border-zinc-200 dark:border-zinc-800 border-t-[#F97316] animate-spin"></div>
+      <p class="mt-4 text-sm font-medium text-zinc-500 dark:text-zinc-400">Loading BJJ TECHNICS library...</p>
+    </div>
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="hidden">
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden border-b border-zinc-200 dark:border-zinc-800/80 bg-[#F8F9FA] dark:bg-[#09090B]">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 dark:bg-purple-500/15 border border-orange-500/20 dark:border-purple-500/30 text-orange-600 dark:text-purple-300 text-xs font-semibold tracking-wide uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#F97316]"></span>
+                Modern Grappling Curriculum
+              </div>
+              <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0A0A0A] dark:text-white leading-[1.08]">
+                Master the Art of <span class="text-[#F97316]">Leverage</span> &amp; Control.
+              </h1>
+              <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
+                Structured, high-definition Brazilian Jiu-Jitsu instructionals powered by OK.ru streaming. Drill sharper submissions, cleaner passes, and airtight escapes.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button data-nav="library" class="px-6 py-3.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold text-sm shadow-lg shadow-orange-500/20 transition-all flex items-center gap-2">
+                  <span>Browse Library</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                </button>
+                <button id="hero-watch-featured-btn" type="button" class="px-6 py-3.5 rounded-xl bg-white dark:bg-[#121215] border border-zinc-300 dark:border-zinc-700 hover:border-[#0A0A0A] dark:hover:border-purple-500 text-[#0A0A0A] dark:text-white font-semibold text-sm transition-all flex items-center gap-2">
+                  <svg class="w-4 h-4 text-[#F97316]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <span>Watch Featured</span>
+                </button>
+              </div>
+              <div class="pt-4 flex items-center gap-6 text-xs text-zinc-500 dark:text-zinc-400 font-medium">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-[#F97316]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                  <span id="stat-total-count">9 Techniques</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-[#F97316] dark:text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+                  <span>OK.ru Cloud Streaming</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Featured Video Card -->
+            <div id="hero-featured-container" class="lg:col-span-6"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recently Added Techniques -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="flex items-end justify-between mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#F97316]">Latest Drops</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#0A0A0A] dark:text-white mt-1">Recently Added</h2>
+          </div>
+          <button data-nav="library" class="text-sm font-semibold text-[#F97316] hover:text-[#EA580C] flex items-center gap-1 transition-colors">
+            View all
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div id="home-recent-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Inline Search / Browse CTA Band -->
+      <div class="border-y border-zinc-200 dark:border-zinc-800/80 bg-[#F8F9FA] dark:bg-[#121215]/70">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#0A0A0A] dark:text-white">Looking for a specific position or submission?</h2>
+          <p class="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">Jump straight into the library and filter by guard, passes, takedowns, or escapes.</p>
+          <form id="home-inline-search-form" class="mt-6 max-w-xl mx-auto flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <svg class="w-5 h-5 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+              <input id="home-inline-search-input" type="text" placeholder="Search Armbar, Berimbolo, Sweep..." class="w-full pl-11 pr-4 py-3 rounded-xl bg-white dark:bg-[#09090B] border border-zinc-300 dark:border-zinc-700 text-sm text-[#0A0A0A] dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#F97316]/50 focus:border-[#F97316]" />
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-[#0A0A0A] dark:bg-purple-600 hover:bg-zinc-800 dark:hover:bg-purple-500 text-white font-semibold text-sm transition-colors shrink-0">
+              Search Library
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Featured Techniques -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+        <div class="flex items-end justify-between mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">Coach's Picks</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#0A0A0A] dark:text-white mt-1">Featured Techniques</h2>
+          </div>
+          <button data-nav="library" class="text-sm font-semibold text-zinc-600 dark:text-zinc-400 hover:text-[#F97316] dark:hover:text-orange-400 flex items-center gap-1 transition-colors">
+            Explore full index
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: VIDEO LIBRARY ==================== -->
+    <section id="view-library" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#F97316]">Full Archive</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0A0A0A] dark:text-white mt-1">Technique Library</h1>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1.5" id="library-result-summary">Showing all instructional videos.</p>
+        </div>
+
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+          <input id="library-search-input" type="text" placeholder="Filter by title, instructor, or desc..." class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 text-sm text-[#0A0A0A] dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#F97316]/40 focus:border-[#F97316]" />
+          <button id="library-search-clear" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200" aria-label="Clear search">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18 18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8"></div>
+
+      <!-- Video Grid -->
+      <div id="library-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="library-empty" class="hidden py-20 text-center border border-dashed border-zinc-300 dark:border-zinc-800 rounded-2xl">
+        <svg class="w-12 h-12 mx-auto text-zinc-300 dark:text-zinc-700" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+        <h3 class="mt-4 font-display font-bold text-lg text-[#0A0A0A] dark:text-white">No techniques found</h3>
+        <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Try clearing your search or selecting a different category.</p>
+        <button id="library-reset-filters-btn" type="button" class="mt-5 px-4 py-2 rounded-lg bg-[#F97316] text-white text-sm font-semibold hover:bg-[#EA580C] transition-colors">Reset Filters</button>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div id="library-pagination" class="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-zinc-200 dark:border-zinc-800 pt-6">
+        <p id="pagination-info" class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400"></p>
+        <div class="flex items-center gap-1.5" id="pagination-buttons"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: VIDEO PLAYER (OK.ru EMBED) ==================== -->
+    <section id="view-player" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <button data-nav="library" class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-zinc-600 dark:text-zinc-400 hover:text-[#F97316] dark:hover:text-orange-400 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/></svg>
+        Back to Library
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Main Player Column -->
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Responsive 16:9 OK.ru Player Container -->
+          <div id="player-wrapper" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-zinc-200 dark:border-zinc-800 shadow-2xl">
+            <iframe
+              id="okru-iframe"
+              class="w-full h-full border-0"
+              src="about:blank"
+              title="OK.ru Video Player"
+              allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+
+            <!-- Loading Spinner Overlay -->
+            <div id="player-loading" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-zinc-950/90 z-10 pointer-events-none">
+              <div class="w-10 h-10 rounded-full border-4 border-white/20 border-t-[#F97316] animate-spin"></div>
+              <span class="mt-3 text-xs font-medium text-white/80">Loading OK.ru player...</span>
+            </div>
+
+            <!-- Unavailable / Invalid Embed Fallback Overlay -->
+            <div id="player-error" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-zinc-950/95 z-20 p-6 text-center">
+              <svg class="w-12 h-12 text-[#F97316] mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/></svg>
+              <h3 class="text-white font-display font-bold text-lg">Video Unavailable for Embed</h3>
+              <p id="player-error-msg" class="text-zinc-400 text-sm mt-1.5 max-w-md">
+                This OK.ru video ID is missing, placeholder, private, or cannot be embedded. Update the link in the Admin Panel or open it directly on OK.ru.
+              </p>
+              <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                <a id="player-open-okru" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold transition-colors">
+                  Open on OK.ru
+                </a>
+                <button data-nav="admin" type="button" class="px-4 py-2 rounded-lg border border-zinc-700 hover:border-zinc-500 text-zinc-200 text-sm font-semibold transition-colors">
+                  Edit in Admin
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video Meta Info -->
+          <div class="bg-[#F8F9FA] dark:bg-[#121215] rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span id="player-category" class="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-orange-500/10 text-orange-600 dark:text-orange-400"></span>
+                <span id="player-duration-badge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"></span>
+                <span id="player-instructor-badge" class="hidden px-2.5 py-1 rounded-md text-xs font-semibold bg-zinc-200/80 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300"></span>
+                <span id="player-featured-badge" class="hidden px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-purple-500/15 text-purple-600 dark:text-purple-400">Featured</span>
+              </div>
+              <a id="player-external-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-semibold text-zinc-500 hover:text-[#F97316] dark:text-zinc-400 dark:hover:text-orange-400 inline-flex items-center gap-1 transition-colors">
+                <span>Watch on OK.ru</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+              </a>
+            </div>
+            <h1 id="player-title" class="font-display font-extrabold text-2xl sm:text-3xl text-[#0A0A0A] dark:text-white leading-tight"></h1>
+            <p id="player-description" class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed whitespace-pre-line"></p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-500 pt-2 border-t border-zinc-200 dark:border-zinc-800/80">
+              Having playback trouble? Private, deleted, or restricted OK.ru videos cannot be embedded externally. Use the "Watch on OK.ru" link above if needed.
+            </p>
+          </div>
+        </div>
+
+        <!-- Related Videos Sidebar -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-lg text-[#0A0A0A] dark:text-white">Related Techniques</h2>
+            <span class="text-xs font-medium text-zinc-500">Up next</span>
+          </div>
+          <div id="related-videos-list" class="space-y-3"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ADMIN PANEL ==================== -->
+    <section id="view-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">Content Management</span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0A0A0A] dark:text-white mt-1">Admin Panel</h1>
+          <p id="admin-storage-notice" class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Manage OK.ru hosted instructional videos without editing HTML.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button id="admin-export-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#121215] hover:border-[#F97316] text-sm font-semibold text-[#0A0A0A] dark:text-white transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+            Export JSON
+          </button>
+          <button id="admin-lock-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#121215] hover:border-red-500 text-sm font-semibold text-zinc-700 dark:text-zinc-300 transition-all">
+            Lock
+          </button>
+          <button id="admin-add-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white font-semibold text-sm shadow-lg shadow-orange-500/20 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg>
+            Add New Video
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Video List Card -->
+      <div class="bg-white dark:bg-[#121215] rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-zinc-200 dark:border-zinc-800 bg-[#F8F9FA] dark:bg-zinc-900/60 text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                <th class="py-3.5 px-4 sm:px-6">Technique</th>
+                <th class="py-3.5 px-4 hidden sm:table-cell">Category</th>
+                <th class="py-3.5 px-4 hidden lg:table-cell">OK.ru ID</th>
+                <th class="py-3.5 px-4 hidden md:table-cell">Duration</th>
+                <th class="py-3.5 px-4 hidden md:table-cell">Featured</th>
+                <th class="py-3.5 px-4 sm:px-6 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body" class="divide-y divide-zinc-200 dark:divide-zinc-800 text-sm"></tbody>
+          </table>
+        </div>
+        <div id="admin-empty-state" class="hidden py-14 text-center text-zinc-500 dark:text-zinc-400 text-sm">
+          No videos in the library yet. Click <strong>Add New Video</strong> to get started.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ADMIN APPROVAL CODE MODAL ==================== -->
+  <div id="admin-gate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="admin-gate-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md bg-white dark:bg-[#121215] rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-[#F97316]">Admin Approval</span>
+          <h2 class="font-display font-bold text-xl text-[#0A0A0A] dark:text-white mt-0.5">Enter Team Code</h2>
+        </div>
+        <button id="admin-gate-close" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-[#0A0A0A] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800" aria-label="Close code prompt">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-sm text-zinc-600 dark:text-zinc-400">
+        Enter the admin approval code to unlock video management, edits, exports, and deletions.
+      </p>
+      <form id="admin-gate-form" class="space-y-3">
+        <div>
+          <label for="admin-code-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Approval Code</label>
+          <input id="admin-code-input" type="password" required autocomplete="current-password" placeholder="Enter approval code" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#09090B] border border-zinc-300 dark:border-zinc-700 text-sm text-[#0A0A0A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/50 focus:border-[#F97316]" />
+          <p id="admin-gate-error" class="hidden mt-1.5 text-xs font-medium text-red-500">Invalid approval code. Try again.</p>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="admin-gate-cancel" type="button" class="px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold transition-colors">Unlock Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN ADD/EDIT MODAL ==================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="admin-modal-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-2xl bg-white dark:bg-[#121215] rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <h2 id="admin-modal-title" class="font-display font-bold text-lg text-[#0A0A0A] dark:text-white">Add New Video</h2>
+        <button id="admin-modal-close" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-[#0A0A0A] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="admin-form" class="p-6 space-y-4 overflow-y-auto">
+        <input type="hidden" id="field-id" />
+        <div>
+          <label for="field-title" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Technique Title *</label>
+          <input id="field-title" type="text" required placeholder="e.g., Triangle Choke from Closed Guard" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#09090B] border border-zinc-300 dark:border-zinc-700 text-sm text-[#0A0A0A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/50 focus:border-[#F97316]" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="field-category" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Category *</label>
+            <select id="field-category" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#09090B] border border-zinc-300 dark:border-zinc-700 text-sm text-[#0A0A0A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/50 focus:border-[#F97316]">
+              <option value="Guard">Guard</option>
+              <option value="Submissions">Submissions</option>
+              <option value="Takedowns">Takedowns</option>
+              <option value="Passes">Passes</option>
+              <option value="Escapes">Escapes</option>
+            </select>
+          </div>
+          <div>
+            <label for="field-instructor" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Instructor</label>
+            <input id="field-instructor" type="text" placeholder="e.g., Coach Pavel" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#09090B] border border-zinc-300 dark:border-zinc-700 text-sm text-[#0A0A0A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/50 focus:border-[#F97316]" />
+          </div>
+          <div>
+            <label for="field-duration" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Duration (mm:ss)</label>
+            <input id="field-duration" type="text" placeholder="e.g., 08:45" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#09090B] border border-zinc-300 dark:border-zinc-700 text-sm text-[#0A0A0A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/50 focus:border-[#F97316]" />
+          </div>
+        </div>
+
+        <!-- OK.ru Video Link / Embed Input -->
+        <div>
+          <label for="field-okru-input" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">OK.ru Video URL or Embed Code *</label>
+          <div class="flex gap-2">
+            <input id="field-okru-input" type="text" required placeholder="https://ok.ru/video/1234567890 or paste <iframe>..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#09090B] border border-zinc-300 dark:border-zinc-700 text-sm text-[#0A0A0A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/50 focus:border-[#F97316]" />
+            <button id="admin-preview-btn" type="button" class="px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:border-[#F97316] text-xs font-semibold text-[#0A0A0A] dark:text-white shrink-0 transition-colors">
+              Preview
+            </button>
+          </div>
+          <p id="okru-validation-msg" class="mt-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+            Supports <code class="font-mono">ok.ru/video/ID</code>, <code class="font-mono">ok.ru/videoembed/ID</code>, or full OK.ru <code class="font-mono">&lt;iframe&gt;</code> embed code.
+          </p>
+        </div>
+
+        <!-- Inline Live Preview Container -->
+        <div id="admin-preview-wrapper" class="hidden rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-black">
+          <div class="aspect-video w-full">
+            <iframe id="admin-preview-iframe" class="w-full h-full border-0" src="about:blank" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+
+        <!-- Thumbnail URL or Upload -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-8">
+            <label for="field-thumb-url" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Thumbnail URL</label>
+            <input id="field-thumb-url" type="url" placeholder="https://example.com/thumb.jpg" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#09090B] border border-zinc-300 dark:border-zinc-700 text-sm text-[#0A0A0A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/50 focus:border-[#F97316]" />
+          </div>
+          <div class="sm:col-span-4">
+            <label for="field-thumb-file" class="flex items-center justify-center gap-1.5 w-full px-3 py-2.5 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 hover:border-[#F97316] text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer transition-colors">
+              <svg class="w-4 h-4 text-[#F97316]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"/></svg>
+              Upload Image
+            </label>
+            <input id="field-thumb-file" type="file" accept="image/*" class="hidden" />
+          </div>
+        </div>
+
+        <div>
+          <label for="field-description" class="block text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1.5">Description *</label>
+          <textarea id="field-description" rows="4" required placeholder="Break down the grips, angles, and finishing mechanics..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] dark:bg-[#09090B] border border-zinc-300 dark:border-zinc-700 text-sm text-[#0A0A0A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/50 focus:border-[#F97316] resize-none"></textarea>
+        </div>
+
+        <label class="flex items-center gap-3 cursor-pointer select-none pt-1">
+          <input id="field-featured" type="checkbox" class="w-4 h-4 rounded accent-[#F97316]" />
+          <span class="text-sm font-medium text-zinc-700 dark:text-zinc-300">Feature this video on the Home page</span>
+        </label>
+
+        <div class="pt-4 flex items-center justify-end gap-3 border-t border-zinc-200 dark:border-zinc-800">
+          <button type="button" id="admin-cancel-btn" class="px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">Cancel</button>
+          <button type="submit" id="admin-save-btn" class="px-5 py-2.5 rounded-xl bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold transition-colors flex items-center gap-2">
+            <span>Save Technique</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DELETE CONFIRMATION MODAL ==================== -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="delete-modal-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md bg-white dark:bg-[#121215] rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl p-6 space-y-4">
+      <div class="w-12 h-12 rounded-full bg-red-500/10 text-red-500 flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/></svg>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-lg text-[#0A0A0A] dark:text-white">Delete Technique?</h3>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Are you sure you want to permanently remove <strong id="delete-target-title" class="text-[#0A0A0A] dark:text-white"></strong>? This cannot be undone.</p>
+      </div>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="delete-cancel-btn" type="button" class="px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">Cancel</button>
+        <button id="delete-confirm-btn" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors">Delete Video</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-zinc-200 dark:border-zinc-800/80 bg-[#F8F9FA] dark:bg-[#09090B] mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M20 3L5 9.5V19.5C5 28.8 11.4 35.4 20 37.5C28.6 35.4 35 28.8 35 19.5V9.5L20 3Z" class="fill-[#0A0A0A] dark:fill-zinc-900 stroke-zinc-800 dark:stroke-purple-500/60" stroke-width="1.5"/>
+          <path d="M10 18.5H30" stroke="#F97316" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M15 23.5L20 18.5L25 23.5" stroke="#F97316" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="font-display font-extrabold text-sm tracking-tight text-[#0A0A0A] dark:text-white">BJJ <span class="text-[#F97316]">TECHNICS</span></span>
+      </div>
+      <div class="flex items-center gap-6 text-xs font-semibold text-zinc-600 dark:text-zinc-400">
+        <button data-nav="home" class="hover:text-[#F97316] transition-colors">Home</button>
+        <button data-nav="library" class="hover:text-[#F97316] transition-colors">Library</button>
+        <button data-nav="admin" class="hover:text-[#F97316] transition-colors">Admin</button>
+      </div>
+      <p class="text-xs text-zinc-500 dark:text-zinc-500">&copy; 2027 BJJ TECHNICS. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== FIREBASE & APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ----- Configuration & Initial State -----
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'bjj-technics-default';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    const LOCAL_STORAGE_KEY = 'bjj_technics_okru_videos_v1';
+    const ADMIN_APPROVAL_CODE = 'team123';
+    const ADMIN_UNLOCK_STORAGE_KEY = 'bjj_technics_admin_unlocked_v1';
+    let pendingAdminAction = null;
+
+    const CATEGORIES = ['All', 'Guard', 'Submissions', 'Takedowns', 'Passes', 'Escapes'];
+    const ITEMS_PER_PAGE = 6;
+
+    // Initial technique records (replace placeholder IDs with your actual OK.ru video IDs in Admin)
+    const SEED_TECHNIQUES = [
+      {
+        title: "Triangle Choke from Closed Guard",
+        category: "Submissions",
+        instructor: "",
+        duration: "08:42",
+        featured: true,
+        okruId: "",
+        okruUrl: "",
+        embedUrl: "",
+        thumbnailUrl: "https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=800&q=80",
+        description: "A complete breakdown of the hip-out angle, collar and wrist control, locking the figure-four over the shoulder, and finishing the triangle even against larger opponents who posture hard."
+      },
+      {
+        title: "Kimura Trap System",
+        category: "Submissions",
+        instructor: "",
+        duration: "11:15",
+        featured: true,
+        okruId: "",
+        okruUrl: "",
+        embedUrl: "",
+        thumbnailUrl: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80",
+        description: "Use the kimura grip as a dynamic control hub to chain back takes, T-kimura armbars, and sweeping transitions from half guard and north-south."
+      },
+      {
+        title: "Berimbolo Back Take",
+        category: "Guard",
+        instructor: "",
+        duration: "09:50",
+        featured: true,
+        okruId: "",
+        okruUrl: "",
+        embedUrl: "",
+        thumbnailUrl: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
+        description: "Invert cleanly from De La Riva guard, off-balance your opponent's hips to the mat, secure the crab ride hooks, and climb straight to the seatbelt."
+      },
+      {
+        title: "Double Leg Takedown",
+        category: "Takedowns",
+        instructor: "",
+        duration: "07:20",
+        featured: false,
+        okruId: "",
+        okruUrl: "",
+        embedUrl: "",
+        thumbnailUrl: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80",
+        description: "Timing level changes off the collar tie, penetrating step mechanics, driving the head into the ribs, and cutting the corner directly into side control."
+      },
+      {
+        title: "Torreando Pass",
+        category: "Passes",
+        instructor: "",
+        duration: "06:35",
+        featured: false,
+        okruId: "",
+        okruUrl: "",
+        embedUrl: "",
+        thumbnailUrl: "https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=80",
+        description: "Neutralize open guard frames with inside pant grips, pin the shins to the mat, step explosively to the flank, and drop your shoulder to establish neon belly or side control."
+      },
+      {
+        title: "Armbar from Mount",
+        category: "Submissions",
+        instructor: "",
+        duration: "08:10",
+        featured: false,
+        okruId: "",
+        okruUrl: "",
+        embedUrl: "",
+        thumbnailUrl: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80",
+        description: "Climb smoothly into S-mount by isolating the cross-wrist, keep heavy chest pressure to eliminate space, and sit back with pinched knees for the clean tap."
+      },
+      {
+        title: "Rear Naked Choke Finishing Mechanics",
+        category: "Submissions",
+        instructor: "",
+        duration: "09:05",
+        featured: true,
+        okruId: "",
+        okruUrl: "",
+        embedUrl: "",
+        thumbnailUrl: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80",
+        description: "Hand-fighting sequences to strip defending grips, trap one arm with your leg hook, slide the choking blade under the chin, and finish with rotational pressure."
+      },
+      {
+        title: "Butterfly Sweep",
+        category: "Guard",
+        instructor: "",
+        duration: "07:45",
+        featured: false,
+        okruId: "",
+        okruUrl: "",
+        embedUrl: "",
+        thumbnailUrl: "https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=800&q=80",
+        description: "Secure a tight overhook or underhook, collapse the opponent's base laterally, elevate with the bottom sticky hook, and follow up straight into mount."
+      },
+      {
+        title: "Side Control Escape",
+        category: "Escapes",
+        instructor: "",
+        duration: "06:55",
+        featured: false,
+        okruId: "",
+        okruUrl: "",
+        embedUrl: "",
+        thumbnailUrl: "https://images.unsplash.com/photo-1549576490-b0b4831ef60a?auto=format&fit=crop&w=800&q=80",
+        description: "Build early defensive frames before the crossface locks in, bridge to create a wedge of space, shrimp out to recover your knee shield, and return to closed guard."
+      }
+    ];
+
+    const state = {
+      videos: [],
+      currentView: 'home',
+      selectedVideoId: null,
+      searchQuery: '',
+      selectedCategory: 'All',
+      currentPage: 1,
+      editingId: null,
+      deleteTargetId: null,
+      isFirebaseReady: false,
+      db: null,
+      user: null,
+      unsubscribe: null,
+    };
+
+    // ----- OK.ru URL & Embed Parser -----
+    function parseOkRuInput(rawInput = '') {
+      const input = String(rawInput).trim();
+      if (!input) {
+        return { valid: false, error: 'Please paste an OK.ru video URL or embed iframe code.' };
+      }
+
+      // Extract src if user pasted a full <iframe> snippet
+      let candidate = input;
+      if (input.includes('<iframe')) {
+        const srcMatch = input.match(/src=["']([^"']+)["']/i);
+        if (!srcMatch) {
+          return { valid: false, error: 'Could not find a valid src attribute in the iframe code.' };
+        }
+        candidate = srcMatch[1].trim();
+      }
+
+      // Normalize protocol-relative URLs (//ok.ru/videoembed/...)
+      if (candidate.startsWith('//')) {
+        candidate = 'https:' + candidate;
+      }
+
+      // Direct embed format: https://ok.ru/videoembed/1234567890
+      const embedMatch = candidate.match(/^https?:\/\/(?:www\.|m\.)?ok\.ru\/videoembed\/(\d+)/i);
+      if (embedMatch) {
+        const id = embedMatch[1];
+        return {
+          valid: true,
+          okruId: id,
+          okruUrl: `https://ok.ru/video/${id}`,
+          embedUrl: `https://ok.ru/videoembed/${id}`
+        };
+      }
+
+      // Standard watch URL format: https://ok.ru/video/1234567890
+      const watchMatch = candidate.match(/^https?:\/\/(?:www\.|m\.)?ok\.ru\/(?:[a-z0-9_.-]+\/)?video\/(\d+)/i);
+      if (watchMatch) {
+        const id = watchMatch[1];
+        return {
+          valid: true,
+          okruId: id,
+          okruUrl: `https://ok.ru/video/${id}`,
+          embedUrl: `https://ok.ru/videoembed/${id}`
+        };
+      }
+
+      // Direct numeric ID fallback
+      if (/^\d{6,20}$/.test(candidate)) {
+        return {
+          valid: true,
+          okruId: candidate,
+          okruUrl: `https://ok.ru/video/${candidate}`,
+          embedUrl: `https://ok.ru/videoembed/${candidate}`
+        };
+      }
+
+      return {
+        valid: false,
+        error: 'Invalid OK.ru link. Use a URL like https://ok.ru/video/1234567890, https://ok.ru/videoembed/1234567890, or paste the official OK.ru <iframe> embed code.'
+      };
+    }
+
+    // ----- Helper: Escape HTML -----
+    function escapeHtml(str = '') {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    // ----- Helper: Graceful SVG Thumbnail Fallback -----
+    function getFallbackThumb(title = 'BJJ') {
+      const safeTitle = String(title).replace(/[&<>"']/g, '').slice(0, 28);
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#18181B"/>
+              <stop offset="100%" stop-color="#09090B"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#g)"/>
+          <circle cx="400" cy="200" r="56" fill="none" stroke="#F97316" stroke-width="3" opacity="0.5"/>
+          <path d="M386 175 L430 200 L386 225 Z" fill="#F97316" opacity="0.8"/>
+          <text x="400" y="305" font-family="sans-serif" font-size="22" font-weight="700" fill="#A1A1AA" text-anchor="middle">${safeTitle}</text>
+        </svg>
+      `)}`;
+    }
+
+    // ----- Helper: Toast Notification -----
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-600 text-white border-red-500'
+        : type === 'info'
+        ? 'bg-[#0A0A0A] dark:bg-purple-600 text-white border-zinc-800'
+        : 'bg-[#0A0A0A] dark:bg-zinc-900 text-white border-orange-500/60';
+      el.className = `pointer-events-auto toast-enter flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-sm font-medium ${colors}`;
+      el.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-white' : 'bg-[#F97316]'} shrink-0"></span>
+        <span class="flex-1">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    // ----- LocalStorage Helpers (Fallback Persistence) -----
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state.videos));
+      } catch (e) {
+        console.warn('Could not save to localStorage (quota or privacy mode).', e);
+      }
+    }
+
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return SEED_TECHNIQUES.map((t, i) => ({ id: `seed-${i + 1}`, ...t, createdAt: Date.now() - i * 1000 }));
+    }
+
+    // ----- Theme Toggle -----
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('bjj_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+    document.getElementById('theme-toggle-desktop').addEventListener('click', toggleTheme);
+    document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+
+    // ----- Mobile Menu Logic -----
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileBackdrop = document.getElementById('mobile-backdrop');
+    const iconOpen = document.getElementById('hamburger-icon-open');
+    const iconClose = document.getElementById('hamburger-icon-close');
+
+    function setMobileMenu(open) {
+      mobileMenu.classList.toggle('open', open);
+      mobileBackdrop.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+      hamburgerBtn.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('overflow-hidden', open);
+    }
+    hamburgerBtn.addEventListener('click', () => setMobileMenu(!mobileMenu.classList.contains('open')));
+    mobileBackdrop.addEventListener('click', () => setMobileMenu(false));
+
+    // ----- Navigation / SPA Routing -----
+    function navigate(view, videoId = null) {
+      setMobileMenu(false);
+      closeSearchModal();
+
+      // Unload iframe when leaving player view to stop audio playback
+      if (state.currentView === 'player' && view !== 'player') {
+        document.getElementById('okru-iframe').src = 'about:blank';
+      }
+
+      state.currentView = view;
+      if (videoId) state.selectedVideoId = videoId;
+
+      if (view === 'admin' && !isAdminUnlocked()) {
+        state.currentView = 'home';
+        ['home', 'library', 'player', 'admin'].forEach(v => {
+          document.getElementById(`view-${v}`).classList.toggle('hidden', v !== 'home');
+        });
+        openAdminGateModal(() => navigate('admin'));
+        return;
+      }
+
+      ['home', 'library', 'player', 'admin'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+      });
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.nav === view || (view === 'player' && btn.dataset.nav === 'library');
+        btn.className = active
+          ? 'nav-link px-4 py-2 rounded-lg text-sm font-medium transition-colors text-[#0A0A0A] dark:text-white bg-zinc-100 dark:bg-zinc-800/80'
+          : 'nav-link px-4 py-2 rounded-lg text-sm font-medium transition-colors text-zinc-600 dark:text-zinc-400 hover:text-[#0A0A0A] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60';
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+        const active = btn.dataset.nav === view || (view === 'player' && btn.dataset.nav === 'library');
+        btn.className = active
+          ? 'mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-base font-medium flex items-center justify-between bg-zinc-100 dark:bg-zinc-800/80 text-[#0A0A0A] dark:text-white'
+          : 'mobile-nav-link w-full text-left px-4 py-3 rounded-xl text-base font-medium flex items-center justify-between text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60';
+      });
+
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', (e) => {
+      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) {
+        e.preventDefault();
+        navigate(navBtn.dataset.nav);
+        return;
+      }
+      const playCard = e.target.closest('[data-play-id]');
+      if (playCard) {
+        e.preventDefault();
+        navigate('player', playCard.dataset.playId);
+      }
+    });
+
+    // ----- Card Renderer -----
+    function createVideoCardHTML(video) {
+      const fallback = getFallbackThumb(video.title);
+      return `
+        <article data-play-id="${escapeHtml(video.id)}" class="video-card cursor-pointer group bg-white dark:bg-[#121215] rounded-2xl border border-zinc-200 dark:border-zinc-800/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-orange-500/40 dark:hover:border-purple-500/40 transition-all duration-300 flex flex-col">
+          <div class="relative aspect-video overflow-hidden bg-zinc-900">
+            <img src="${escapeHtml(video.thumbnailUrl || fallback)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${escapeHtml(video.title)}" class="card-thumb w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"></div>
+            ${video.duration ? `<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/80 text-white text-[11px] font-mono font-semibold backdrop-blur-sm">${escapeHtml(video.duration)}</span>` : ''}
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-white/95 dark:bg-black/80 text-[#0A0A0A] dark:text-orange-400 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">${escapeHtml(video.category || 'Technique')}</span>
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              <span class="w-12 h-12 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-lg shadow-orange-500/40">
+                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="p-4 sm:p-5 flex flex-col flex-1">
+            <h3 class="font-display font-bold text-base text-[#0A0A0A] dark:text-white group-hover:text-[#F97316] transition-colors line-clamp-1">${escapeHtml(video.title)}</h3>
+            ${video.instructor ? `<p class="text-[11px] font-semibold text-purple-600 dark:text-purple-400 mt-0.5">${escapeHtml(video.instructor)}</p>` : ''}
+            <p class="mt-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 flex-1 leading-relaxed">${escapeHtml(video.description)}</p>
+          </div>
+        </article>
+      `;
+    }
+
+    // ----- Render: Home -----
+    function renderHome() {
+      const countEl = document.getElementById('stat-total-count');
+      if (countEl) countEl.textContent = `${state.videos.length} Techniques`;
+
+      const featuredList = state.videos.filter(v => v.featured);
+      const heroVideo = featuredList[0] || state.videos[0];
+      const heroContainer = document.getElementById('hero-featured-container');
+
+      if (heroVideo && heroContainer) {
+        const fb = getFallbackThumb(heroVideo.title);
+        heroContainer.innerHTML = `
+          <div data-play-id="${escapeHtml(heroVideo.id)}" class="video-card cursor-pointer group relative rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-2xl bg-zinc-900 aspect-video">
+            <img src="${escapeHtml(heroVideo.thumbnailUrl || fb)}" onerror="this.onerror=null;this.src='${fb}'" alt="${escapeHtml(heroVideo.title)}" class="card-thumb w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-2xl shadow-orange-500/40 transform transition-transform group-hover:scale-110">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded bg-[#F97316] text-white text-[10px] font-bold uppercase tracking-wider">Featured</span>
+                <span class="text-xs font-medium text-zinc-300">${escapeHtml(heroVideo.category)} &bull; ${escapeHtml(heroVideo.duration || 'HD')}</span>
+              </div>
+              <h2 class="font-display font-bold text-lg sm:text-2xl text-white leading-tight">${escapeHtml(heroVideo.title)}</h2>
+            </div>
+          </div>
+        `;
+        document.getElementById('hero-watch-featured-btn').onclick = () => navigate('player', heroVideo.id);
+      }
+
+      const recentGrid = document.getElementById('home-recent-grid');
+      if (recentGrid) {
+        const sorted = [...state.videos].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        recentGrid.innerHTML = sorted.slice(0, 3).map(createVideoCardHTML).join('');
+      }
+
+      const featuredGrid = document.getElementById('home-featured-grid');
+      if (featuredGrid) {
+        const picks = (featuredList.length ? featuredList : state.videos).slice(0, 3);
+        featuredGrid.innerHTML = picks.map(createVideoCardHTML).join('');
+      }
+    }
+
+    // ----- Render: Library -----
+    function renderCategoryPills() {
+      const container = document.getElementById('category-filters');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat;
+        return `<button data-cat="${cat}" type="button" class="shrink-0 px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
+          active
+            ? 'bg-[#0A0A0A] dark:bg-[#F97316] text-white border-transparent shadow-sm'
+            : 'bg-white dark:bg-[#121215] text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:border-orange-500/50 hover:text-[#0A0A0A] dark:hover:text-white'
+        }">${cat}</button>`;
+      }).join('');
+
+      container.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.dataset.cat;
+          state.currentPage = 1;
+          renderLibrary();
+        });
+      });
+    }
+
+    function renderLibrary() {
+      renderCategoryPills();
+
+      const q = state.searchQuery.trim().toLowerCase();
+      document.getElementById('library-search-clear').classList.toggle('hidden', !q);
+
+      const filtered = state.videos.filter(v => {
+        const matchesCat = state.selectedCategory === 'All' || v.category === state.selectedCategory;
+        const matchesQ = !q ||
+          (v.title || '').toLowerCase().includes(q) ||
+          (v.description || '').toLowerCase().includes(q) ||
+          (v.instructor || '').toLowerCase().includes(q);
+        return matchesCat && matchesQ;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+      if (state.currentPage > totalPages) state.currentPage = totalPages;
+
+      const startIdx = (state.currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+      const grid = document.getElementById('library-grid');
+      const empty = document.getElementById('library-empty');
+      const pagination = document.getElementById('library-pagination');
+      const summary = document.getElementById('library-result-summary');
+
+      summary.textContent = filtered.length === 0
+        ? 'No matching techniques found.'
+        : `Showing ${startIdx + 1}–${Math.min(startIdx + ITEMS_PER_PAGE, filtered.length)} of ${filtered.length} techniques`;
+
+      if (pageItems.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        pagination.classList.add('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      pagination.classList.remove('hidden');
+      grid.innerHTML = pageItems.map(createVideoCardHTML).join('');
+
+      document.getElementById('pagination-info').textContent = `Page ${state.currentPage} of ${totalPages}`;
+      const btnContainer = document.getElementById('pagination-buttons');
+      let btns = `
+        <button id="pg-prev" type="button" ${state.currentPage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-semibold ${state.currentPage === 1 ? 'opacity-40 cursor-not-allowed' : 'hover:border-[#F97316] text-[#0A0A0A] dark:text-white'}">Prev</button>
+      `;
+      for (let i = 1; i <= totalPages; i++) {
+        btns += `<button data-page="${i}" type="button" class="w-8 h-8 rounded-lg text-xs font-bold transition-colors ${i === state.currentPage ? 'bg-[#F97316] text-white' : 'border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:border-[#F97316]'}">${i}</button>`;
+      }
+      btns += `
+        <button id="pg-next" type="button" ${state.currentPage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-semibold ${state.currentPage === totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:border-[#F97316] text-[#0A0A0A] dark:text-white'}">Next</button>
+      `;
+      btnContainer.innerHTML = btns;
+
+      const prevBtn = document.getElementById('pg-prev');
+      const nextBtn = document.getElementById('pg-next');
+      if (prevBtn) prevBtn.onclick = () => { if (state.currentPage > 1) { state.currentPage--; renderLibrary(); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+      if (nextBtn) nextBtn.onclick = () => { if (state.currentPage < totalPages) { state.currentPage++; renderLibrary(); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+      btnContainer.querySelectorAll('[data-page]').forEach(b => {
+        b.onclick = () => { state.currentPage = Number(b.dataset.page); renderLibrary(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      });
+    }
+
+    const libSearchInput = document.getElementById('library-search-input');
+    libSearchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      state.currentPage = 1;
+      renderLibrary();
+    });
+    document.getElementById('library-search-clear').addEventListener('click', () => {
+      state.searchQuery = '';
+      libSearchInput.value = '';
+      state.currentPage = 1;
+      renderLibrary();
+    });
+    document.getElementById('library-reset-filters-btn').addEventListener('click', () => {
+      state.searchQuery = '';
+      state.selectedCategory = 'All';
+      libSearchInput.value = '';
+      state.currentPage = 1;
+      renderLibrary();
+    });
+
+    document.getElementById('home-inline-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.searchQuery = document.getElementById('home-inline-search-input').value;
+      libSearchInput.value = state.searchQuery;
+      state.selectedCategory = 'All';
+      state.currentPage = 1;
+      navigate('library');
+    });
+
+    // ----- Quick Search Modal -----
+    const searchModal = document.getElementById('search-modal');
+    const quickSearchInput = document.getElementById('quick-search-input');
+    const quickSearchResults = document.getElementById('quick-search-results');
+
+    function openSearchModal() {
+      searchModal.classList.remove('hidden');
+      searchModal.classList.add('flex');
+      quickSearchInput.value = '';
+      renderQuickSearchResults('');
+      setTimeout(() => quickSearchInput.focus(), 50);
+    }
+    function closeSearchModal() {
+      searchModal.classList.add('hidden');
+      searchModal.classList.remove('flex');
+    }
+    function renderQuickSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      const matches = state.videos.filter(v =>
+        !q ||
+        (v.title || '').toLowerCase().includes(q) ||
+        (v.category || '').toLowerCase().includes(q) ||
+        (v.instructor || '').toLowerCase().includes(q)
+      ).slice(0, 6);
+
+      if (matches.length === 0) {
+        quickSearchResults.innerHTML = `<p class="text-sm text-zinc-500 text-center py-6">No techniques match "${escapeHtml(query)}"</p>`;
+        return;
+      }
+      quickSearchResults.innerHTML = matches.map(v => `
+        <button data-play-id="${escapeHtml(v.id)}" type="button" class="w-full text-left flex items-center gap-3 p-2.5 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-colors">
+          <img src="${escapeHtml(v.thumbnailUrl || getFallbackThumb(v.title))}" onerror="this.onerror=null;this.src='${getFallbackThumb(v.title)}'" class="w-16 h-10 rounded-lg object-cover shrink-0 bg-zinc-800" alt="" />
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-semibold text-[#0A0A0A] dark:text-white truncate">${escapeHtml(v.title)}</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">${escapeHtml(v.category)} ${v.duration ? '&bull; ' + escapeHtml(v.duration) : ''}</p>
+          </div>
+          <svg class="w-4 h-4 text-[#F97316] shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      `).join('');
+    }
+    document.getElementById('desktop-search-btn').addEventListener('click', openSearchModal);
+    document.getElementById('mobile-search-btn').addEventListener('click', openSearchModal);
+    document.getElementById('close-search-modal').addEventListener('click', closeSearchModal);
+    document.getElementById('search-modal-backdrop').addEventListener('click', closeSearchModal);
+    quickSearchInput.addEventListener('input', (e) => renderQuickSearchResults(e.target.value));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSearchModal();
+      if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        openSearchModal();
+      }
+    });
+
+    // ----- Render: OK.ru Video Player -----
+    const okruIframe = document.getElementById('okru-iframe');
+    const playerLoading = document.getElementById('player-loading');
+    const playerError = document.getElementById('player-error');
+    const playerErrorMsg = document.getElementById('player-error-msg');
+    const playerOpenOkru = document.getElementById('player-open-okru');
+    const playerExternalLink = document.getElementById('player-external-link');
+
+    okruIframe.addEventListener('load', () => {
+      if (okruIframe.src !== 'about:blank') {
+        playerLoading.classList.add('hidden');
+      }
+    });
+
+    function renderPlayer() {
+      const video = state.videos.find(v => v.id === state.selectedVideoId) || state.videos[0];
+      if (!video) return;
+
+      document.getElementById('player-title').textContent = video.title;
+      document.getElementById('player-description').textContent = video.description;
+      document.getElementById('player-category').textContent = video.category || 'Technique';
+      document.getElementById('player-duration-badge').textContent = video.duration || 'HD';
+      document.getElementById('player-featured-badge').classList.toggle('hidden', !video.featured);
+
+      const instBadge = document.getElementById('player-instructor-badge');
+      if (video.instructor) {
+        instBadge.textContent = `Coach: ${video.instructor}`;
+        instBadge.classList.remove('hidden');
+      } else {
+        instBadge.classList.add('hidden');
+      }
+
+      // Resolve official OK.ru embed URL
+      const parsed = parseOkRuInput(video.embedUrl || video.okruUrl || video.okruId || '');
+
+      if (!parsed.valid) {
+        okruIframe.src = 'about:blank';
+        playerLoading.classList.add('hidden');
+        playerError.classList.remove('hidden');
+        playerErrorMsg.textContent = 'No OK.ru video link has been added for this technique yet. Open the Admin Panel to paste a valid OK.ru video URL or embed code.';
+        playerOpenOkru.classList.add('hidden');
+        playerExternalLink.classList.add('hidden');
+      } else {
+        playerError.classList.add('hidden');
+        playerLoading.classList.remove('hidden');
+        okruIframe.src = parsed.embedUrl;
+        playerOpenOkru.href = parsed.okruUrl;
+        playerOpenOkru.classList.remove('hidden');
+        playerExternalLink.href = parsed.okruUrl;
+        playerExternalLink.classList.remove('hidden');
+      }
+
+      // Related videos
+      const related = state.videos
+        .filter(v => v.id !== video.id)
+        .sort((a, b) => (a.category === video.category ? -1 : 1))
+        .slice(0, 5);
+
+      document.getElementById('related-videos-list').innerHTML = related.map(r => `
+        <button data-play-id="${escapeHtml(r.id)}" type="button" class="w-full text-left flex gap-3 p-2.5 rounded-xl bg-white dark:bg-[#121215] border border-zinc-200 dark:border-zinc-800 hover:border-[#F97316]/60 transition-all group">
+          <div class="relative w-28 aspect-video rounded-lg overflow-hidden shrink-0 bg-zinc-900">
+            <img src="${escapeHtml(r.thumbnailUrl || getFallbackThumb(r.title))}" onerror="this.onerror=null;this.src='${getFallbackThumb(r.title)}'" alt="" class="w-full h-full object-cover" />
+            ${r.duration ? `<span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-mono text-white">${escapeHtml(r.duration)}</span>` : ''}
+          </div>
+          <div class="min-w-0 flex-1 py-0.5">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[#F97316]">${escapeHtml(r.category)}</p>
+            <h3 class="text-sm font-semibold text-[#0A0A0A] dark:text-white line-clamp-2 group-hover:text-[#F97316] transition-colors mt-0.5">${escapeHtml(r.title)}</h3>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // ----- Admin Approval Code Gate -----
+    const adminGateModal = document.getElementById('admin-gate-modal');
+    const adminGateForm = document.getElementById('admin-gate-form');
+    const adminCodeInput = document.getElementById('admin-code-input');
+    const adminGateError = document.getElementById('admin-gate-error');
+
+    function isAdminUnlocked() {
+      try {
+        return sessionStorage.getItem(ADMIN_UNLOCK_STORAGE_KEY) === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setAdminUnlocked(unlocked) {
+      try {
+        if (unlocked) sessionStorage.setItem(ADMIN_UNLOCK_STORAGE_KEY, '1');
+        else sessionStorage.removeItem(ADMIN_UNLOCK_STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    function openAdminGateModal(onSuccess = null) {
+      pendingAdminAction = onSuccess;
+      adminCodeInput.value = '';
+      adminGateError.classList.add('hidden');
+      adminGateModal.classList.remove('hidden');
+      adminGateModal.classList.add('flex');
+      setTimeout(() => adminCodeInput.focus(), 50);
+    }
+
+    function closeAdminGateModal() {
+      adminGateModal.classList.add('hidden');
+      adminGateModal.classList.remove('flex');
+      pendingAdminAction = null;
+    }
+
+    function requireAdminCode(action) {
+      if (isAdminUnlocked()) {
+        action();
+        return;
+      }
+      openAdminGateModal(action);
+    }
+
+    adminGateForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (adminCodeInput.value.trim() === ADMIN_APPROVAL_CODE) {
+        setAdminUnlocked(true);
+        const cb = pendingAdminAction;
+        closeAdminGateModal();
+        showToast('Admin unlocked.');
+        if (typeof cb === 'function') cb();
+        else renderAdmin();
+      } else {
+        adminGateError.classList.remove('hidden');
+        adminCodeInput.select();
+      }
+    });
+
+    document.getElementById('admin-gate-close').addEventListener('click', closeAdminGateModal);
+    document.getElementById('admin-gate-cancel').addEventListener('click', closeAdminGateModal);
+    document.getElementById('admin-gate-backdrop').addEventListener('click', closeAdminGateModal);
+    document.getElementById('admin-lock-btn').addEventListener('click', () => {
+      setAdminUnlocked(false);
+      showToast('Admin locked.', 'info');
+      navigate('home');
+    });
+
+    // ----- Render & CRUD: Admin Panel -----
+    const adminModal = document.getElementById('admin-modal');
+    const adminForm = document.getElementById('admin-form');
+    const deleteModal = document.getElementById('delete-modal');
+    const okruInput = document.getElementById('field-okru-input');
+    const okruValidationMsg = document.getElementById('okru-validation-msg');
+    const previewWrapper = document.getElementById('admin-preview-wrapper');
+    const previewIframe = document.getElementById('admin-preview-iframe');
+    const thumbFileInput = document.getElementById('field-thumb-file');
+
+    let uploadedThumbDataUrl = '';
+
+    function updateAdminValidationHint() {
+      const val = okruInput.value.trim();
+      if (!val) {
+        okruValidationMsg.className = 'mt-1.5 text-xs text-zinc-500 dark:text-zinc-400';
+        okruValidationMsg.innerHTML = 'Supports <code class="font-mono">ok.ru/video/ID</code>, <code class="font-mono">ok.ru/videoembed/ID</code>, or full OK.ru <code class="font-mono">&lt;iframe&gt;</code> embed code.';
+        return null;
+      }
+      const res = parseOkRuInput(val);
+      if (res.valid) {
+        okruValidationMsg.className = 'mt-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400';
+        okruValidationMsg.textContent = `Valid OK.ru video detected (ID: ${res.okruId}). Embed URL: ${res.embedUrl}`;
+      } else {
+        okruValidationMsg.className = 'mt-1.5 text-xs font-medium text-red-500';
+        okruValidationMsg.textContent = res.error;
+      }
+      return res;
+    }
+
+    okruInput.addEventListener('input', updateAdminValidationHint);
+
+    document.getElementById('admin-preview-btn').addEventListener('click', () => {
+      const res = updateAdminValidationHint();
+      if (!res || !res.valid) {
+        showToast('Enter a valid OK.ru link or embed code to preview.', 'error');
+        previewWrapper.classList.add('hidden');
+        previewIframe.src = 'about:blank';
+        return;
+      }
+      previewWrapper.classList.remove('hidden');
+      previewIframe.src = res.embedUrl;
+    });
+
+    thumbFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) {
+        showToast('Please choose an image smaller than 1.5 MB.', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedThumbDataUrl = String(reader.result || '');
+        document.getElementById('field-thumb-url').value = '';
+        showToast('Thumbnail image ready to save.', 'info');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('admin-export-btn').addEventListener('click', () => requireAdminCode(() => {
+      const blob = new Blob([JSON.stringify(state.videos, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'videos.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported videos.json metadata.');
+    }));
+
+    function renderAdmin() {
+      const notice = document.getElementById('admin-storage-notice');
+      notice.textContent = state.isFirebaseReady
+        ? 'Connected to Firebase Firestore — changes sync in real time.'
+        : 'Browser persistence (localStorage) active — use Export JSON to save a portable backup for GitHub/Vercel.';
+
+      const tbody = document.getElementById('admin-table-body');
+      const empty = document.getElementById('admin-empty-state');
+      if (state.videos.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      tbody.innerHTML = state.videos.map(v => `
+        <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition-colors">
+          <td class="py-3.5 px-4 sm:px-6">
+            <div class="flex items-center gap-3">
+              <img src="${escapeHtml(v.thumbnailUrl || getFallbackThumb(v.title))}" onerror="this.onerror=null;this.src='${getFallbackThumb(v.title)}'" class="w-16 h-10 rounded-lg object-cover bg-zinc-900 shrink-0" alt="" />
+              <div class="min-w-0">
+                <p class="font-semibold text-[#0A0A0A] dark:text-white truncate max-w-[200px] sm:max-w-xs">${escapeHtml(v.title)}</p>
+                <p class="text-xs text-zinc-500 sm:hidden">${escapeHtml(v.category)} &bull; ${escapeHtml(v.duration || '--')}</p>
+              </div>
+            </div>
+          </td>
+          <td class="py-3.5 px-4 hidden sm:table-cell">
+            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">${escapeHtml(v.category)}</span>
+          </td>
+          <td class="py-3.5 px-4 hidden lg:table-cell font-mono text-xs text-zinc-600 dark:text-zinc-400">
+            ${v.okruId ? `<span class="text-emerald-600 dark:text-emerald-400">${escapeHtml(v.okruId)}</span>` : '<span class="text-amber-500">Not set</span>'}
+          </td>
+          <td class="py-3.5 px-4 hidden md:table-cell font-mono text-xs text-zinc-600 dark:text-zinc-400">${escapeHtml(v.duration || '--')}</td>
+          <td class="py-3.5 px-4 hidden md:table-cell">
+            ${v.featured ? '<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-orange-500/15 text-orange-600 dark:text-orange-400">Yes</span>' : '<span class="text-xs text-zinc-400">No</span>'}
+          </td>
+          <td class="py-3.5 px-4 sm:px-6 text-right">
+            <div class="inline-flex items-center gap-1.5">
+              <button data-edit-id="${escapeHtml(v.id)}" type="button" class="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:border-[#F97316] hover:text-[#F97316] transition-colors">Edit</button>
+              <button data-delete-id="${escapeHtml(v.id)}" type="button" class="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-500/10 hover:border-red-500/40 transition-colors">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('[data-edit-id]').forEach(btn => {
+        btn.onclick = () => requireAdminCode(() => openAdminModal(state.videos.find(v => v.id === btn.dataset.editId)));
+      });
+      tbody.querySelectorAll('[data-delete-id]').forEach(btn => {
+        btn.onclick = () => requireAdminCode(() => openDeleteModal(state.videos.find(v => v.id === btn.dataset.deleteId)));
+      });
+    }
+
+    function openAdminModal(video = null) {
+      state.editingId = video ? video.id : null;
+      uploadedThumbDataUrl = '';
+      thumbFileInput.value = '';
+      previewWrapper.classList.add('hidden');
+      previewIframe.src = 'about:blank';
+
+      document.getElementById('admin-modal-title').textContent = video ? 'Edit Technique' : 'Add New Video';
+      document.getElementById('field-title').value = video?.title || '';
+      document.getElementById('field-category').value = video?.category || 'Guard';
+      document.getElementById('field-instructor').value = video?.instructor || '';
+      document.getElementById('field-duration').value = video?.duration || '';
+      document.getElementById('field-okru-input').value = video?.okruUrl || video?.embedUrl || '';
+      document.getElementById('field-thumb-url').value = (video?.thumbnailUrl && !video.thumbnailUrl.startsWith('data:')) ? video.thumbnailUrl : '';
+      document.getElementById('field-description').value = video?.description || '';
+      document.getElementById('field-featured').checked = Boolean(video?.featured);
+      updateAdminValidationHint();
+
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+    }
+    function closeAdminModal() {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+      previewIframe.src = 'about:blank';
+      previewWrapper.classList.add('hidden');
+      state.editingId = null;
+    }
+    document.getElementById('admin-add-btn').addEventListener('click', () => requireAdminCode(() => openAdminModal(null)));
+    document.getElementById('admin-modal-close').addEventListener('click', closeAdminModal);
+    document.getElementById('admin-cancel-btn').addEventListener('click', closeAdminModal);
+    document.getElementById('admin-modal-backdrop').addEventListener('click', closeAdminModal);
+
+    adminForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAdminUnlocked()) {
+        openAdminGateModal(() => adminForm.requestSubmit());
+        return;
+      }
+      const parsedOkRu = parseOkRuInput(okruInput.value);
+      if (!parsedOkRu.valid) {
+        updateAdminValidationHint();
+        showToast(parsedOkRu.error, 'error');
+        return;
+      }
+
+      const thumbUrlInput = document.getElementById('field-thumb-url').value.trim();
+      const existingVideo = state.editingId ? state.videos.find(v => v.id === state.editingId) : null;
+      const finalThumb = uploadedThumbDataUrl || thumbUrlInput || (existingVideo?.thumbnailUrl?.startsWith('data:') ? existingVideo.thumbnailUrl : '');
+
+      const payload = {
+        title: document.getElementById('field-title').value.trim(),
+        category: document.getElementById('field-category').value,
+        instructor: document.getElementById('field-instructor').value.trim(),
+        duration: document.getElementById('field-duration').value.trim(),
+        okruId: parsedOkRu.okruId,
+        okruUrl: parsedOkRu.okruUrl,
+        embedUrl: parsedOkRu.embedUrl,
+        thumbnailUrl: finalThumb,
+        description: document.getElementById('field-description').value.trim(),
+        featured: document.getElementById('field-featured').checked,
+      };
+
+      if (!payload.title || !payload.description) {
+        showToast('Please fill in all required fields.', 'error');
+        return;
+      }
+
+      const saveBtn = document.getElementById('admin-save-btn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
+      try {
+        if (state.isFirebaseReady && state.db && state.user) {
+          const colRef = collection(state.db, 'artifacts', appId, 'public', 'data', 'techniques');
+          if (state.editingId) {
+            await updateDoc(doc(colRef, state.editingId), payload);
+            showToast('Technique updated successfully.');
+          } else {
+            await addDoc(colRef, { ...payload, createdAt: Date.now() });
+            showToast('New OK.ru technique added to library.');
+          }
+        } else {
+          if (state.editingId) {
+            const idx = state.videos.findIndex(v => v.id === state.editingId);
+            if (idx > -1) state.videos[idx] = { ...state.videos[idx], ...payload };
+            showToast('Technique updated.');
+          } else {
+            state.videos.unshift({ id: 'local-' + Date.now(), ...payload, createdAt: Date.now() });
+            showToast('New OK.ru technique added.');
+          }
+          saveToLocalStorage();
+          renderCurrentView();
+        }
+        closeAdminModal();
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to save technique. Please try again.', 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save Technique';
+      }
+    });
+
+    function openDeleteModal(video) {
+      if (!video) return;
+      state.deleteTargetId = video.id;
+      document.getElementById('delete-target-title').textContent = video.title;
+      deleteModal.classList.remove('hidden');
+      deleteModal.classList.add('flex');
+    }
+    function closeDeleteModal() {
+      deleteModal.classList.add('hidden');
+      deleteModal.classList.remove('flex');
+      state.deleteTargetId = null;
+    }
+    document.getElementById('delete-cancel-btn').addEventListener('click', closeDeleteModal);
+    document.getElementById('delete-modal-backdrop').addEventListener('click', closeDeleteModal);
+    document.getElementById('delete-confirm-btn').addEventListener('click', async () => {
+      if (!state.deleteTargetId) return;
+      if (!isAdminUnlocked()) {
+        openAdminGateModal(() => document.getElementById('delete-confirm-btn').click());
+        return;
+      }
+      try {
+        if (state.isFirebaseReady && state.db && state.user) {
+          const docRef = doc(state.db, 'artifacts', appId, 'public', 'data', 'techniques', state.deleteTargetId);
+          await deleteDoc(docRef);
+          showToast('Technique deleted.');
+        } else {
+          state.videos = state.videos.filter(v => v.id !== state.deleteTargetId);
+          saveToLocalStorage();
+          renderCurrentView();
+          showToast('Technique deleted.');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Error deleting technique.', 'error');
+      } finally {
+        closeDeleteModal();
+      }
+    });
+
+    // ----- Render Dispatcher -----
+    function renderCurrentView() {
+      document.getElementById('global-loader').classList.add('hidden');
+      if (state.currentView === 'home') renderHome();
+      if (state.currentView === 'library') renderLibrary();
+      if (state.currentView === 'player') renderPlayer();
+      if (state.currentView === 'admin') renderAdmin();
+    }
+
+    // ----- Initialization -----
+    async function initApp() {
+      if (!firebaseConfig) {
+        state.videos = loadFromLocalStorage();
+        navigate('home');
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        state.db = db;
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        state.user = auth.currentUser;
+        state.isFirebaseReady = true;
+
+        if (!state.user) return;
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'techniques');
+
+        const snap = await getDocs(colRef);
+        if (snap.empty) {
+          for (let i = 0; i < SEED_TECHNIQUES.length; i++) {
+            await addDoc(colRef, { ...SEED_TECHNIQUES[i], createdAt: Date.now() - i * 1000 });
+          }
+        }
+
+        state.unsubscribe = onSnapshot(colRef, (snapshot) => {
+          const list = [];
+          snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.videos = list;
+          document.getElementById(`view-${state.currentView}`).classList.remove('hidden');
+          renderCurrentView();
+        }, (error) => {
+          console.error('Firestore listener error:', error);
+          showToast('Connection issue loading techniques.', 'error');
+          if (state.videos.length === 0) {
+            state.videos = loadFromLocalStorage();
+          }
+          renderCurrentView();
+        });
+      } catch (err) {
+        console.error('Firebase init failed:', err);
+        state.videos = loadFromLocalStorage();
+        navigate('home');
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
